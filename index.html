@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Spotify Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login">
+  <h1>Spotify Clone</h1>
+
+  <button onclick="entrarUsuario()">Entrar como Usuário</button>
+
+  <h3>Admin</h3>
+  <input type="text" id="email" placeholder="Email" />
+  <input type="password" id="senha" placeholder="Senha" />
+  <button onclick="loginAdmin()">Entrar como Admin</button>
+</div>
+
+
+<!-- APP -->
+<div class="app" style="display: none">
+
+  <div class="container">
+
+    <!-- MENU -->
+    <aside class="menu">
+      <h2>Spotify</h2>
+
+      <ul>
+        <li onclick="mostrarTela('todas')">🎵 Início</li>
+        <li onclick="mostrarTela('favoritas')">❤️ Favoritas</li>
+        <li onclick="mostrarTela('maisTocadas')">🔥 Mais tocadas</li>
+        <li onclick="mostrarTela('upload')">➕ Upload</li>
+        <li onclick="mostrarTela('playlists')">📂 Playlists</li>
+      </ul>
+    </aside>
+
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+      <!-- BUSCA -->
+      <div class="topo">
+        <input 
+          type="text" 
+          placeholder="🔎 Buscar música..."
+          oninput="buscarMusica(this.value)"
+        >
+      </div>
+
+      <!-- MÚSICAS -->
+      <div id="tela-todas">
+        <h1>Músicas</h1>
+        <div id="lista-musicas"></div>
+      </div>
+
+      <!-- FAVORITAS -->
+      <div id="tela-favoritas" style="display:none">
+        <h1>❤️ Favoritas</h1>
+        <div id="favoritas"></div>
+      </div>
+
+      <!-- MAIS TOCADAS -->
+      <div id="tela-maisTocadas" style="display:none">
+        <h1>🔥 Mais tocadas</h1>
+        <div id="maisTocadas"></div>
+      </div>
+
+      <!-- PLAYLISTS -->
+      <div id="tela-playlists" style="display:none">
+        <h1>📂 Playlists</h1>
+
+        <button onclick="criarPlaylist()">➕ Criar playlist</button>
+
+        <hr>
+
+        <div id="lista-playlists"></div>
+
+        <hr>
+
+        <div id="playlist-detalhe"></div>
+      </div>
+
+      <!-- UPLOAD -->
+      <div id="tela-upload" style="display:none">
+
+        <div class="admin" id="adminArea" style="display:none">
+          <h3>Adicionar Música</h3>
+
+          <input type="text" id="nome" placeholder="Nome da música" />
+
+          <label>🎵 URL da música (.mp3)</label>
+          <input type="text" id="audio" placeholder="https://..." />
+
+          <label>🖼️ URL da capa</label>
+          <input type="text" id="imagem" placeholder="https://..." />
+
+          <button onclick="uploadMusica()">Enviar</button>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PLAYER -->
+  <div class="player-box">
+    <audio id="player" controls></audio>
+  </div>
+
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
